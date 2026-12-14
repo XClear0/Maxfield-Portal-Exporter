@@ -31,6 +31,7 @@
 - 汇总普通背包和 Capsule / Key Locker 中的 Key；
 - 使用 10 分钟库存缓存，避免频繁请求 Intel；
 - 支持复制结果和下载 `maxfield-portals.txt`；
+- 在 IITC 中一键发送 Portal 列表到本机 Maxfield，从工作台一键追加规划连线到 Draw Tools；
 - 保存上次使用的导出模式、匹配距离、Bookmarks 规则、Key 及 Existing Link 选项。
 
 ## 运行要求
@@ -246,9 +247,20 @@ Portal 名称; Intel URL; Key 数量; SBUL
 人民广场雕塑; https://intel.ingress.com/intel?ll=31.230400,121.473700&z=17&pll=31.230400,121.473700; 7; SBUL
 ```
 
-编辑完成后再点击“复制”或“下载 TXT”，脚本会使用文本框中的当前内容。
+点击「发送到 Maxfield」「复制」或「下载 TXT」时，脚本使用文本框中的当前内容。
 
 ## 运行 Maxfield
+
+### 在浏览器中双向导入
+
+1. 启动包含一键导入功能的 Maxfield Web 工作台。默认地址为 `http://127.0.0.1:8765/`。
+2. 在同一浏览器配置文件中启用新版 Portal Exporter，并允许用户脚本管理器在 Intel 和本机工作台地址运行。
+3. 在 IITC 的 **Maxfield Export** 中生成 Portal 列表，点击「发送到 Maxfield」。工作台会在新标签页填入列表，可核对参数后点击「开始规划」。如果服务使用其他端口，先修改插件里的工作台地址。
+4. 规划完成后，在工作台点击「一键导入 IITC」。新打开的 IITC 页面会把本次新增连线追加到 Draw Tools，保留已有绘图。使用前请登录 Intel 并启用 Draw Tools。
+
+工作台地址支持 `http://127.0.0.1` 或 `http://localhost`。如果使用自定义端口，请先从 IITC 向该地址发送一次，以便插件识别对应工作台。若浏览器拦截新标签页，可以允许弹窗后重试，也可以通过复制或下载文件手动导入。
+
+### 从 TXT 文件运行
 
 下载文件后，可以将其直接传给本地 Maxfield：
 
@@ -281,7 +293,7 @@ docker run --rm `
 - 确认当前页面是 `https://intel.ingress.com/`；
 - 确认 IITC-CE 已正常加载；
 - 刷新 Intel 页面；
-- 查看浏览器控制台是否出现 `Maxfield Portal Exporter v2.3.0 loaded`。
+- 查看浏览器控制台是否出现 `Maxfield Portal Exporter v2.4.0 loaded`。
 
 ### 提示 Draw Tools 未安装或尚未加载
 
@@ -344,6 +356,7 @@ export PYTHONUTF8=1
 - 库存请求通过 IITC 的 `window.postAjax()` 发送到当前已登录的 Intel 会话；
 - 脚本不会把 Portal、Bookmarks 或 Inventory 上传到第三方服务器；
 - C.O.R.E. Inventory 缓存和界面设置只保存在浏览器 `localStorage` 中；
+- 一键导入使用用户脚本管理器的临时存储在同一浏览器内传递数据，以随机编号匹配目标页面。数据在传输结束时清理，过期后无法接收；
 - 导出文件仅在浏览器本地生成。
 
 ## 开发与检查
@@ -354,7 +367,7 @@ export PYTHONUTF8=1
 node --check iitc-maxfield-portal-exporter.user.js
 ```
 
-当前脚本版本：`2.3.0`。
+当前脚本版本为 `2.4.0`。
 
 ## 开源许可
 
